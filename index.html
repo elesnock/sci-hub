@@ -276,22 +276,35 @@ function sheetUrl(name) {
   return `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(name)}`;
 }
 
-// Simple CSV parser that handles quoted fields
+// CSV/TSV parser -- handles comma or tab delimiters (gviz may return either)
 function parseCSV(text) {
   const rows = [];
   const lines = text.split('\n');
+  // Auto-detect delimiter from first non-empty line
+  const firstLine = lines.find(l => l.trim()) || '';
+  // Strip outer quotes to check for tabs
+  const stripped = firstLine.startsWith('"') && firstLine.endsWith('"') ? firstLine.slice(1, -1) : firstLine;
+  const delim = stripped.includes('\t') ? '\t' : ',';
+
   for (const line of lines) {
     if (!line.trim()) continue;
-    const cols = [];
-    let cur = '', inQ = false;
-    for (let i = 0; i < line.length; i++) {
-      const c = line[i];
-      if (c === '"') { inQ = !inQ; }
-      else if (c === ',' && !inQ) { cols.push(cur.trim()); cur = ''; }
-      else { cur += c; }
+    if (delim === '\t') {
+      // Tab-delimited: strip enclosing quotes from entire line, then split on tabs
+      const inner = line.startsWith('"') && line.endsWith('"') ? line.slice(1, -1) : line;
+      rows.push(inner.split('\t').map(c => c.trim()));
+    } else {
+      // Comma-delimited: proper quoted-field parser
+      const cols = [];
+      let cur = '', inQ = false;
+      for (let i = 0; i < line.length; i++) {
+        const c = line[i];
+        if (c === '"') { inQ = !inQ; }
+        else if (c === ',' && !inQ) { cols.push(cur.trim()); cur = ''; }
+        else { cur += c; }
+      }
+      cols.push(cur.trim());
+      rows.push(cols);
     }
-    cols.push(cur.trim());
-    rows.push(cols);
   }
   return rows;
 }
@@ -371,82 +384,157 @@ async function loadSearches() {
     return;
   }
   const data = rows.slice(1).filter(r => r.some(c => c));
-  document.getElementById('searches-count').textContent = `${data.length} searches`;
-  document.getElementById('searches-table').innerHTML = mkTable(rows, ['status','priority'], ['days']);
-
-  // Stats
-  const headers = rows[0].map(h => h.toLowerCase());
-  const feeIdx = headers.findIndex(h => h.includes('fee'));
-  const daysIdx = headers.findIndex(h => h.includes('days'));
-  let totalFee = 0, over100 = 0;
-  data.forEach(r => {
-    if (feeIdx >= 0) {
-      const f = parseFloat((r[feeIdx]||'').replace(/[$,]/g,''));
-      if (!isNaN(f)) totalFee += f;
-    }
-    if (daysIdx >= 0) {
-      const d = parseInt(r[daysIdx]);
-      if (d >= 100) over100++;
-    }
-  });
-  const feeStr = totalFee > 0 ? '$' + (totalFee >= 1000000 ? (totalFee/1000000).toFixed(1)+'M' : (totalFee/1000).toFixed(0)+'K') : '--';
-  document.getElementById('searches-stats').innerHTML = `
-    <div class="stat-card"><div class="stat-label">Active Searches</div><div class="stat-value">${data.length}</div></div>
-    <div class="stat-card"><div class="stat-label">Total Fees at Risk</div><div class="stat-value">${feeStr}</div></div>
-    <div class="stat-card"><div class="stat-label">Over 100 Days</div><div class="stat-value">${over100}</div></div>
-  `;
+  document.getElementById('searches-count').textContent = `${data.length} search${data.length === 1 ? '' : 'es'}`;
+  const cols = ['status', 'priority', 'hot/warm/cold', 'probability'];
+  const days = ['days', 'age', 'time'];
+  document.getElementById('searches-table').innerHTML = mkTable(rows, cols, days);
 }
 
-// Tab: Pipeline
+// Tab: Candidate Pipeline
 async function loadPipeline() {
   if (loaded.pipeline) return;
   loaded.pipeline = true;
   const rows = await fetchSheet('Pipeline');
   if (!rows) {
-    document.getElementById('pipeline-table').innerHTML = '<div class="error-msg">Could not load data.</div>';
+    document.getElementById('pipeline-table').innerHTML = '<div class="error-msg">Could not load data. Make sure the Google Sheet is shared publicly (Anyone with link can view).</div>';
+    document.getElementById('pipeline-count').textContent = 'Error';
     return;
   }
   const data = rows.slice(1).filter(r => r.some(c => c));
-  document.getElementById('pipeline-count').textContent = `${data.length} candidates`;
-  document.getElementById('pipeline-table').innerHTML = mkTable(rows, ['stage','status'], ['days']);
+  document.getElementById('pipeline-count').textContent = `${data.length} candidate${data.length === 1 ? '' : 's'}`;
+  const cols = ['status', 'stage', 'interest'];
+  const days = ['days', 'age'];
+  document.getElementById('pipeline-table').innerHTML = mkTable(rows, cols, days);
 }
 
-// Tab: BD Targets
-async function loadBD() {
-  if (loaded.bd) return;
-  loaded.bd = true;
-  const rows = await fetchSheet('BD_Targets');
+// Tab: Client Activity
+async function loadClients() {
+  if (loaded.clients) return;
+  loaded.clients = true;
+  const rows = await fetchSheet('Clients');
   if (!rows) {
-    document.getElementById('bd-table').innerHTML = '<div class="error-msg">Could not load data.</div>';
+    document.getElementById('clients-table').innerHTML = '<div class="error-msg">Could not load data. Make sure the Google Sheet is shared publicly (Anyone with link can view).</div>';
+    document.getElementById('clients-count').textContent = 'Error';
     return;
   }
   const data = rows.slice(1).filter(r => r.some(c => c));
-  document.getElementById('bd-count').textContent = `${data.length} targets`;
-  document.getElementById('bd-table').innerHTML = mkTable(rows, ['status','priority'], ['days']);
-}
-
-// Tab: Action Items
-async function loadActions() {
-  if (loaded.actions) return;
-  loaded.actions = true;
-  const rows = await fetchSheet('Action_Items');
-  if (!rows) {
-    document.getElementById('actions-table').innerHTML = '<div class="error-msg">Could not load data.</div>';
-    return;
-  }
-  const data = rows.slice(1).filter(r => r.some(c => c));
-  document.getElementById('actions-count').textContent = `${data.length} items`;
-  document.getElementById('actions-table').innerHTML = mkTable(rows, ['priority','status'], []);
+  document.getElementById('clients-count').textContent = `${data.length} client${data.length === 1 ? '' : 's}`;
+  const cols = ['status', 'priority'];
+  const days = ['days', 'last'];
+  document.getElementById('clients-table').innerHTML = mkTable(rows, cols, days);
 }
 
 // Tab: Resource Library
 const FALLBACK_RESOURCES = [
-  { title: 'SCI Seniors Housing Executive Search Manual v4.8', category: 'Recruiting Manual', description: 'Full master recruiting manual -- 10 chapters: search process, sourcing, candidate management, client management', link: 'https://elesnock.github.io/sci-hub/docs/SCI_SH_Recruiting_Manual_v4.8.docx' },
-  { title: 'Sample Search Agreement -- Retained (33.3% Fee)', category: 'Sample Agreements', description: 'Standard retained search agreement template at 33.3% of first-year base salary, payable in three installments', link: 'https://elesnock.github.io/sci-hub/docs/Sample_Agreement_Retained_33pct.docx' },
-  { title: 'Sample Search Agreement -- Retained (25% Fee)', category: 'Sample Agreements', description: 'Retained search agreement template at 25% of total first-year compensation, with 12-month guarantee', link: 'https://elesnock.github.io/sci-hub/docs/Sample_Agreement_Retained_25pct.docx' },
-  { title: 'SCI Seniors Housing Company Universe', category: 'Industry Intelligence', description: 'Candidate sourcing map -- REITs, PE firms, operators ranked by talent pool depth. Maintained for active searches.', link: '' },
-  { title: 'Catholic Charities Chicago -- Compensation Analysis', category: 'Comp Reports', description: 'Market comp benchmarking for Affordable Multifamily Housing roles, Chicago MSA. Sources: Salary.com, Glassdoor, Bullpen Guide.', link: '' },
-  { title: 'NIC Fall Conference 2026 Attendee List', category: 'Intelligence Sweeps', description: 'Chicago, October 2026 -- 1,281 attendees across seniors housing, healthcare real estate, and capital markets', link: '' },
+  { title: 'SCI Seniors Housing Recruiting Manual', category: 'Process', url: 'https://elesnock.github.io/sci-hub/docs/SCI_SH_Recruiting_Manual_v4.8.docx', description: 'Comprehensive manual for recruiting process' },
+  { title: 'Sample Agreement - Retained 25%', category: 'Contracts', url: 'https://elesnock.github.io/sci-hub/docs/Sample_Agreement_Retained_25pct.docx', description: '25% retained search agreement template' },
+  { title: 'Sample Agreement - Retained 33%', category: 'Contracts', url: 'https://elesnock.github.io/sci-hub/docs/Sample_Agreement_Retained_33pct.docx', description: '33% retained search agreement template' }
+];
+
+async function loadResources() {
+  if (loaded.resources) return;
+  loaded.resources = true;
+  const rows = await fetchSheet('Resource_Library');
+  let sheetResources = [];
+  if (rows && rows.length > 1) {
+    const headers = rows[0].map(h => h.toLowerCase());
+    const titleIdx = headers.findIndex(h => h.includes('title'));
+    const catIdx = headers.findIndex(h => h.includes('categ'));
+    const linkIdx = headers.findIndex(h => h.includes('url') || h.includes('link'));
+    const descIdx = headers.findIndex(h => h.includes('desc'));
+    sheetResources = rows.slice(1).filter(r => r.some(c => c)).map(r => ({
+      title: titleIdx >= 0 ? r[titleIdx] : '',
+      category: catIdx >= 0 ? r[catIdx] : '',
+      url: linkIdx >= 0 ? r[linkIdx] : '',
+      description: descIdx >= 0 ? r[descIdx] : ''
+    }));
+  }
+  const resources = sheetResources.length >= 3 ? sheetResources : FALLBACK_RESOURCES;
+  let html = '<div class="res-grid">';
+  resources.forEach(r => {
+    html += `<div class="res-card">
+      <div class="res-cat">${r.category || 'General'}</div>
+      <div class="res-title">${r.title}</div>
+      <div class="res-desc">${r.description}</div>
+      ${r.url ? `<a href="${r.url}" target="_blank" class="res-link">Open â</a>` : ''}
+    </div>`;
+  });
+  html += '</div>';
+  document.getElementById('resources-content').innerHTML = html;
+}
+
+function switchTab(tabName) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelector(`.tab-btn[data-tab="${tabName}"]`).classList.add('active');
+  document.getElementById(tabName).classList.add('active');
+  if (tabName === 'searches') loadSearches();
+  if (tabName === 'pipeline') loadPipeline();
+  if (tabName === 'clients') loadClients();
+  if (tabName === 'resources') loadResources();
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+});
+
+// Initial load
+switchTab('searches');
+
+// Message Composer
+const TEMPLATES_SHEET = 'Message_Templates';
+let templateRows = null;
+
+async function ensureTemplates() {
+  if (templateRows) return;
+  templateRows = await fetchSheet(TEMPLATES_SHEET) || [];
+}
+
+async function populateTemplates() {
+  await ensureTemplates();
+  const sel = document.getElementById('template-select');
+  if (!templateRows || templateRows.length < 2) {
+    sel.innerHTML = '<option value="">No templates found</option>';
+    return;
+  }
+  const headers = templateRows[0].map(h => h.toLowerCase());
+  const nameIdx = headers.findIndex(h => h.includes('name') || h.includes('title'));
+  sel.innerHTML = '<option value="">Select a template...</option>';
+  templateRows.slice(1).forEach((row, i) => {
+    if (!row.some(c => c)) return;
+    const name = nameIdx >= 0 ? row[nameIdx] : `Template ${i+1}`;
+    const opt = document.createElement('option');
+    opt.value = i + 1;
+    opt.text = name;
+    sel.appendChild(opt);
+  });
+}
+
+document.getElementById('compose-tab').addEventListener('click', populateTemplates);
+
+function generateMessage() {
+  if (!templateRows || templateRows.length < 2) {
+    alert('Templates not loaded yet');
+    return;
+  }
+  const sel = document.getElementById('template-select');
+  const idx = parseInt(sel.value);
+  if (!idx) { alert('Please select a template'); return; }
+  const row = templateRows[idx];
+  const headers = templateRows[0].map(h => h.toLowerCase());
+  const bodyIdx = headers.findIndex(h => h.includes('body') || h.includes('template') || h.includes('message'));
+  let msg = bodyIdx >= 0 ? row[bodyIdx] : row.join(' ');
+  const nameField = document.getElementById('cand-name').value.trim();
+  const roleField = document.getElementById('search-role').value.trim();
+  if (nameField) msg = msg.replace(/\{Name\}|\{FirstName\}|First Name|{Candidate}/gi, nameField);
+  if (roleField) msg = msg.replace(/\{Role\}|\{Position\}|{Title}/gi, roleField);
+  const out = document.getElementById('compose-output');
+  out.style.display = 'block';
+  out.innerText = msg;
+}
+</script>
+</body>
+</html>, link: '' },
   { title: 'Senior Housing News -- Market Intelligence', category: 'Industry Articles', description: 'Daily seniors housing industry news, transactions, and executive moves', link: 'https://seniorhousingnews.com' },
   { title: 'NIC Insider -- Transaction Volume & Market Data', category: 'Industry Articles', description: 'Quarterly transaction volume, occupancy trends, and capital markets data', link: 'https://www.nic.org' },
   { title: 'Intelligence Sweep -- Q4 2026 Capital Deployment', category: 'Intelligence Sweeps', description: 'Q4 2026 capital deployment tracking across SHOP/RIDEA platforms', link: '' },
@@ -508,28 +596,7 @@ const HARDCODED_TEMPLATES = [
     subject: '',
     body: `[Name],
 
-I hope this message finds you well. I'm Eric Lesnock, Managing Director at Specialty Consultants Inc. -- we've been exclusively focused on seniors housing and healthcare real estate executive search for over 20 years.
-
-I'm currently conducting a confidential search for a [Position] role on behalf of a confidential client. Given your background at [Company] as [Title], I believe your experience aligns closely with what they're looking for.
-
-Would you be open to a brief conversation to explore whether this could be a compelling opportunity?
-
-Best regards,
-Eric Lesnock
-Managing Director, SCI
-Seniors Housing & Healthcare Real Estate`
-  },
-  {
-    name: 'Email -- Initial Outreach',
-    type: 'Email',
-    subject: 'Confidential Search -- [Position] Opportunity',
-    body: `Dear [Name],
-
-My name is Eric Lesnock and I am the Managing Director at Specialty Consultants Inc. (SCI), an executive search firm based in Pittsburgh, PA that has exclusively served the seniors housing and healthcare real estate industry for over 20 years.
-
-I am reaching out in connection with a confidential search I am conducting for a [Position] role on behalf of a confidential client. Based on your tenure at [Company] as [Title], I believe your profile is very well-suited for this opportunity.
-
-If you would be open to a confidential conversation, I would welcome the chance to share more details. Please feel free to reply to this message or call me directly.
+I come the chance to share more details. Please feel free to reply to this message or call me directly.
 
 Thank you for your time.
 
