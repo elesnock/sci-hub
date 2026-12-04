@@ -241,7 +241,7 @@
   <!-- QUICK COMPOSE -->
   <div class="section" id="tab-compose">
     <div class="card">
-      <div class="card-header"><span class="card-title">Quick Compose â Outreach Message</span></div>
+      <div class="card-header"><span class="card-title">Quick Compose -- Outreach Message</span></div>
       <div class="compose-box">
         <div class="compose-row">
           <div class="field"><label>Candidate Name</label><input id="c-name" type="text" placeholder="John Smith"></div>
@@ -389,7 +389,7 @@ async function loadSearches() {
       if (d >= 100) over100++;
     }
   });
-  const feeStr = totalFee > 0 ? '$' + (totalFee >= 1000000 ? (totalFee/1000000).toFixed(1)+'M' : (totalFee/1000).toFixed(0)+'K') : 'â';
+  const feeStr = totalFee > 0 ? '$' + (totalFee >= 1000000 ? (totalFee/1000000).toFixed(1)+'M' : (totalFee/1000).toFixed(0)+'K') : '--';
   document.getElementById('searches-stats').innerHTML = `
     <div class="stat-card"><div class="stat-label">Active Searches</div><div class="stat-value">${data.length}</div></div>
     <div class="stat-card"><div class="stat-label">Total Fees at Risk</div><div class="stat-value">${feeStr}</div></div>
@@ -441,16 +441,16 @@ async function loadActions() {
 
 // Tab: Resource Library
 const FALLBACK_RESOURCES = [
-  { title: 'SCI Seniors Housing Executive Search Manual v4.8', category: 'Recruiting Manual', description: 'Full master recruiting manual â 10 chapters: search process, sourcing, candidate management, client management', link: 'https://elesnock.github.io/sci-hub/docs/SCI_SH_Recruiting_Manual_v4.8.docx' },
-  { title: 'Sample Search Agreement â Retained (33.3% Fee)', category: 'Sample Agreements', description: 'Standard retained search agreement template at 33.3% of first-year base salary, payable in three installments', link: 'https://elesnock.github.io/sci-hub/docs/Sample_Agreement_Retained_33pct.docx' },
-  { title: 'Sample Search Agreement â Retained (25% Fee)', category: 'Sample Agreements', description: 'Retained search agreement template at 25% of total first-year compensation, with 12-month guarantee', link: 'https://elesnock.github.io/sci-hub/docs/Sample_Agreement_Retained_25pct.docx' },
-  { title: 'SCI Seniors Housing Company Universe', category: 'Industry Intelligence', description: 'Candidate sourcing map â REITs, PE firms, operators ranked by talent pool depth. Maintained for active searches.', link: '' },
-  { title: 'Catholic Charities Chicago â Compensation Analysis', category: 'Comp Reports', description: 'Market comp benchmarking for Affordable Multifamily Housing roles, Chicago MSA. Sources: Salary.com, Glassdoor, Bullpen Guide.', link: '' },
-  { title: 'NIC Fall Conference 2026 Attendee List', category: 'Intelligence Sweeps', description: 'Chicago, October 2026 â 1,281 attendees across seniors housing, healthcare real estate, and capital markets', link: '' },
-  { title: 'Senior Housing News â Market Intelligence', category: 'Industry Articles', description: 'Daily seniors housing industry news, transactions, and executive moves', link: 'https://seniorhousingnews.com' },
-  { title: 'NIC Insider â Transaction Volume & Market Data', category: 'Industry Articles', description: 'Quarterly transaction volume, occupancy trends, and capital markets data', link: 'https://www.nic.org' },
-  { title: 'Intelligence Sweep â Q4 2026 Capital Deployment', category: 'Intelligence Sweeps', description: 'Q4 2026 capital deployment tracking across SHOP/RIDEA platforms', link: '' },
-  { title: 'Intelligence Sweep â BD Target Activity Tracker', category: 'Intelligence Sweeps', description: 'BD target activity and pipeline movement tracker', link: '' }
+  { title: 'SCI Seniors Housing Executive Search Manual v4.8', category: 'Recruiting Manual', description: 'Full master recruiting manual -- 10 chapters: search process, sourcing, candidate management, client management', link: 'https://elesnock.github.io/sci-hub/docs/SCI_SH_Recruiting_Manual_v4.8.docx' },
+  { title: 'Sample Search Agreement -- Retained (33.3% Fee)', category: 'Sample Agreements', description: 'Standard retained search agreement template at 33.3% of first-year base salary, payable in three installments', link: 'https://elesnock.github.io/sci-hub/docs/Sample_Agreement_Retained_33pct.docx' },
+  { title: 'Sample Search Agreement -- Retained (25% Fee)', category: 'Sample Agreements', description: 'Retained search agreement template at 25% of total first-year compensation, with 12-month guarantee', link: 'https://elesnock.github.io/sci-hub/docs/Sample_Agreement_Retained_25pct.docx' },
+  { title: 'SCI Seniors Housing Company Universe', category: 'Industry Intelligence', description: 'Candidate sourcing map -- REITs, PE firms, operators ranked by talent pool depth. Maintained for active searches.', link: '' },
+  { title: 'Catholic Charities Chicago -- Compensation Analysis', category: 'Comp Reports', description: 'Market comp benchmarking for Affordable Multifamily Housing roles, Chicago MSA. Sources: Salary.com, Glassdoor, Bullpen Guide.', link: '' },
+  { title: 'NIC Fall Conference 2026 Attendee List', category: 'Intelligence Sweeps', description: 'Chicago, October 2026 -- 1,281 attendees across seniors housing, healthcare real estate, and capital markets', link: '' },
+  { title: 'Senior Housing News -- Market Intelligence', category: 'Industry Articles', description: 'Daily seniors housing industry news, transactions, and executive moves', link: 'https://seniorhousingnews.com' },
+  { title: 'NIC Insider -- Transaction Volume & Market Data', category: 'Industry Articles', description: 'Quarterly transaction volume, occupancy trends, and capital markets data', link: 'https://www.nic.org' },
+  { title: 'Intelligence Sweep -- Q4 2026 Capital Deployment', category: 'Intelligence Sweeps', description: 'Q4 2026 capital deployment tracking across SHOP/RIDEA platforms', link: '' },
+  { title: 'Intelligence Sweep -- BD Target Activity Tracker', category: 'Intelligence Sweeps', description: 'BD target activity and pipeline movement tracker', link: '' }
 ];
 
 async function loadResources() {
@@ -500,15 +500,15 @@ async function loadResources() {
   document.getElementById('resources-grid').innerHTML = html || '<div class="error-msg">No resources found.</div>';
 }
 
-// Email Templates â hardcoded + optionally from Sheet
+// Email Templates -- hardcoded + optionally from Sheet
 const HARDCODED_TEMPLATES = [
   {
-    name: 'LinkedIn InMail â Initial Outreach',
+    name: 'LinkedIn InMail -- Initial Outreach',
     type: 'LinkedIn',
     subject: '',
     body: `[Name],
 
-I hope this message finds you well. I'm Eric Lesnock, Managing Director at Specialty Consultants Inc. â we've been exclusively focused on seniors housing and healthcare real estate executive search for over 20 years.
+I hope this message finds you well. I'm Eric Lesnock, Managing Director at Specialty Consultants Inc. -- we've been exclusively focused on seniors housing and healthcare real estate executive search for over 20 years.
 
 I'm currently conducting a confidential search for a [Position] role on behalf of a confidential client. Given your background at [Company] as [Title], I believe your experience aligns closely with what they're looking for.
 
@@ -520,9 +520,9 @@ Managing Director, SCI
 Seniors Housing & Healthcare Real Estate`
   },
   {
-    name: 'Email â Initial Outreach',
+    name: 'Email -- Initial Outreach',
     type: 'Email',
-    subject: 'Confidential Search â [Position] Opportunity',
+    subject: 'Confidential Search -- [Position] Opportunity',
     body: `Dear [Name],
 
 My name is Eric Lesnock and I am the Managing Director at Specialty Consultants Inc. (SCI), an executive search firm based in Pittsburgh, PA that has exclusively served the seniors housing and healthcare real estate industry for over 20 years.
@@ -540,24 +540,24 @@ Specialty Consultants Inc. (SCI)
 eric.lesnock@specon.com`
   },
   {
-    name: 'Email â Follow-Up',
+    name: 'Email -- Follow-Up',
     type: 'Email',
-    subject: 'Following Up â [Position] Opportunity',
+    subject: 'Following Up -- [Position] Opportunity',
     body: `[Name],
 
 Following up on my previous message regarding the [Position] opportunity. I wanted to make sure this didn't get buried in your inbox.
 
 This is a confidential search, and I think your background in seniors housing/healthcare real estate at [Company] makes you a strong potential fit.
 
-Happy to work around your schedule â even 15 minutes would be helpful.
+Happy to work around your schedule -- even 15 minutes would be helpful.
 
 Thank you,
 Eric Lesnock | SCI`
   },
   {
-    name: 'Email â BD Introduction',
+    name: 'Email -- BD Introduction',
     type: 'Email',
-    subject: 'SCI â Seniors Housing Executive Search Introduction',
+    subject: 'SCI -- Seniors Housing Executive Search Introduction',
     body: `Dear [Name],
 
 My name is Eric Lesnock, Managing Director at Specialty Consultants Inc. (SCI). We are a Forbes-recognized executive search firm based in Pittsburgh, PA, exclusively focused on seniors housing and healthcare real estate for over 20 years.
@@ -573,14 +573,14 @@ Specialty Consultants Inc. (SCI)
 eric.lesnock@specon.com`
   },
   {
-    name: 'Email â Candidate Status Update to Client',
+    name: 'Email -- Candidate Status Update to Client',
     type: 'Email',
-    subject: 'Search Update â [Position] at [Company]',
+    subject: 'Search Update -- [Position] at [Company]',
     body: `Dear [Client Name],
 
 I wanted to provide you with a brief update on our search for the [Position] role.
 
-Since initiating the search, we have [activity summary â e.g., "contacted 47 candidates, completed 12 phone screens, and advanced 4 candidates to detailed review"].
+Since initiating the search, we have [activity summary -- e.g., "contacted 47 candidates, completed 12 phone screens, and advanced 4 candidates to detailed review"].
 
 I am [prepared to / planning to] present [X] qualified candidates for your review in the coming [days/week]. Each candidate will be accompanied by a full profile and my assessment.
 
@@ -694,8 +694,8 @@ async function loadGoals() {
     html += `<div class="goal-item">
       <div class="goal-name">${name}</div>
       <div class="goal-numbers">
-        <span class="goal-actual">${actual || 'â'}</span>
-        <span class="goal-target">/ ${goal || 'â'}</span>
+        <span class="goal-actual">${actual || '&mdash;'}</span>
+        <span class="goal-target">/ ${goal || '&mdash;'}</span>
       </div>
       ${pct !== null ? `<div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div><div class="progress-pct">${pct}% of goal</div></div>` : ''}
     </div>`;
@@ -730,11 +730,11 @@ function generateMessage() {
 
   let msg = '';
   if (type === 'linkedin') {
-    msg = `${name},\n\nI hope this message finds you well. I'm Eric Lesnock, Managing Director at Specialty Consultants Inc. â we've been exclusively focused on seniors housing and healthcare real estate executive search for over 20 years.\n\nI'm currently conducting a confidential search for a ${position} role on behalf of ${client}. Given your background at ${company} as ${title}, I believe your experience aligns closely with what they're looking for.\n\nWould you be open to a brief conversation to explore whether this could be a compelling opportunity?\n\nBest regards,\nEric Lesnock\nManaging Director, SCI\nSeniors Housing & Healthcare Real Estate`;
+    msg = `${name},\n\nI hope this message finds you well. I'm Eric Lesnock, Managing Director at Specialty Consultants Inc. -- we've been exclusively focused on seniors housing and healthcare real estate executive search for over 20 years.\n\nI'm currently conducting a confidential search for a ${position} role on behalf of ${client}. Given your background at ${company} as ${title}, I believe your experience aligns closely with what they're looking for.\n\nWould you be open to a brief conversation to explore whether this could be a compelling opportunity?\n\nBest regards,\nEric Lesnock\nManaging Director, SCI\nSeniors Housing & Healthcare Real Estate`;
   } else if (type === 'email') {
-    msg = `Subject: Confidential Search â ${position} Opportunity\n\nDear ${name},\n\nMy name is Eric Lesnock and I am the Managing Director at Specialty Consultants Inc. (SCI), an executive search firm based in Pittsburgh, PA that has exclusively served the seniors housing and healthcare real estate industry for over 20 years.\n\nI am reaching out in connection with a confidential search I am conducting for a ${position} role on behalf of ${client}. Based on your tenure at ${company} as ${title}, I believe your profile is very well-suited for this opportunity.\n\nIf you would be open to a confidential conversation, I would welcome the chance to share more details. Please feel free to reply to this message or call me directly.\n\nThank you for your time.\n\nBest regards,\nEric Lesnock\nManaging Director\nSpecialty Consultants Inc. (SCI)\neric.lesnock@specon.com`;
+    msg = `Subject: Confidential Search -- ${position} Opportunity\n\nDear ${name},\n\nMy name is Eric Lesnock and I am the Managing Director at Specialty Consultants Inc. (SCI), an executive search firm based in Pittsburgh, PA that has exclusively served the seniors housing and healthcare real estate industry for over 20 years.\n\nI am reaching out in connection with a confidential search I am conducting for a ${position} role on behalf of ${client}. Based on your tenure at ${company} as ${title}, I believe your profile is very well-suited for this opportunity.\n\nIf you would be open to a confidential conversation, I would welcome the chance to share more details. Please feel free to reply to this message or call me directly.\n\nThank you for your time.\n\nBest regards,\nEric Lesnock\nManaging Director\nSpecialty Consultants Inc. (SCI)\neric.lesnock@specon.com`;
   } else {
-    msg = `${name},\n\nFollowing up on my previous message regarding the ${position} opportunity. I wanted to make sure this didn't get buried in your inbox.\n\nThis is a confidential search with ${client}, and I think your background in seniors housing/healthcare real estate at ${company} makes you a strong potential fit.\n\nHappy to work around your schedule â even 15 minutes would be helpful.\n\nThank you,\nEric Lesnock | SCI`;
+    msg = `${name},\n\nFollowing up on my previous message regarding the ${position} opportunity. I wanted to make sure this didn't get buried in your inbox.\n\nThis is a confidential search with ${client}, and I think your background in seniors housing/healthcare real estate at ${company} makes you a strong potential fit.\n\nHappy to work around your schedule -- even 15 minutes would be helpful.\n\nThank you,\nEric Lesnock | SCI`;
   }
 
   const out = document.getElementById('compose-output');
