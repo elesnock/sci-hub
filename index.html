@@ -91,45 +91,67 @@
   @keyframes spin { to { transform: rotate(360deg); } }
 
   /* Error */
-  .error-msg { padding: 30px; text-align: center; color: var(--text-muted); font-size: 13px; }
+  .error-msg { text-align: center; padding: 30px; color: var(--danger); font-size: 13px; }
 
-  /* Resource Grid */
-  .resource-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; padding: 16px 20px; }
-  .resource-card { background: #f7fafc; border: 1px solid var(--border); border-radius: 6px; padding: 14px; }
-  .resource-title { font-size: 13px; font-weight: 600; color: var(--primary); margin-bottom: 6px; }
-  .resource-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
-  .resource-link { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 600; color: var(--primary); text-decoration: none; }
+  /* Resource cards */
+  .resource-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; padding: 16px; }
+  .resource-card { border: 1px solid var(--border); border-radius: 6px; padding: 14px; }
+  .resource-title { font-size: 13px; font-weight: 600; color: var(--primary); margin-bottom: 4px; }
+  .resource-cat { font-size: 11px; color: var(--text-muted); margin-bottom: 8px; }
+  .resource-desc { font-size: 12px; color: var(--text); line-height: 1.5; margin-bottom: 10px; }
+  .resource-link { font-size: 12px; color: var(--accent); text-decoration: none; font-weight: 600; }
   .resource-link:hover { text-decoration: underline; }
 
+  /* Compose */
+  .compose-box { padding: 20px; }
+  .compose-row { display: flex; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+  .compose-row label { font-size: 12px; font-weight: 600; color: var(--text-muted); display: block; margin-bottom: 4px; }
+  .compose-row input, .compose-row select, .compose-row textarea {
+    width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 4px;
+    font-size: 13px; font-family: inherit; color: var(--text); background: var(--bg);
+  }
+  .compose-row textarea { height: 100px; resize: vertical; }
+  .compose-row .field { flex: 1; min-width: 180px; }
+  .compose-btn { background: var(--primary); color: white; border: none; padding: 9px 18px; border-radius: 4px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .compose-btn:hover { background: #2a4a6c; }
+  .compose-output { background: #f7fafc; border: 1px solid var(--border); border-radius: 6px; padding: 16px; margin-top: 12px; font-size: 13px; line-height: 1.6; white-space: pre-wrap; }
+
   /* Email Templates */
-  .template-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; padding: 16px 20px; }
-  .template-card { background: #f7fafc; border: 1px solid var(--border); border-radius: 6px; padding: 14px; }
-  .template-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
-  .template-name { font-size: 13px; font-weight: 600; color: var(--primary); }
-  .template-type { font-size: 11px; background: var(--tag-bg); color: var(--tag-text); padding: 2px 8px; border-radius: 10px; }
-  .template-subject { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; font-style: italic; }
-  .template-body { font-size: 12px; color: var(--text); line-height: 1.5; white-space: pre-wrap; max-height: 120px; overflow: hidden; margin-bottom: 10px; background: white; padding: 8px; border-radius: 4px; border: 1px solid var(--border); }
-  .template-footer { display: flex; gap: 8px; }
-  .template-btn { padding: 6px 12px; border: none; border-radius: 4px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .template-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; padding: 20px; }
+  .template-card { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .template-header { background: var(--primary); color: white; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; }
+  .template-name { font-size: 13px; font-weight: 600; }
+  .template-type { font-size: 11px; background: rgba(255,255,255,0.15); padding: 2px 8px; border-radius: 10px; }
+  .template-subject { font-size: 12px; color: var(--text-muted); padding: 10px 16px 0; font-weight: 600; }
+  .template-body { font-size: 12px; color: var(--text); padding: 8px 16px 12px; line-height: 1.6; white-space: pre-wrap; max-height: 180px; overflow: hidden; position: relative; }
+  .template-body::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 40px; background: linear-gradient(transparent, white); }
+  .template-footer { padding: 10px 16px; border-top: 1px solid var(--border); display: flex; gap: 8px; }
+  .template-btn { font-size: 12px; padding: 6px 12px; border-radius: 4px; border: none; cursor: pointer; font-weight: 600; }
   .template-btn-copy { background: var(--primary); color: white; }
-  .template-btn-view { background: var(--bg); color: var(--text-muted); }
+  .template-btn-copy:hover { background: #2a4a6c; }
+  .template-btn-view { background: var(--bg); color: var(--text); border: 1px solid var(--border) !important; }
 
   /* Goals */
-  .goals-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; padding: 16px 20px; }
-  .goal-item { background: #f7fafc; border: 1px solid var(--border); border-radius: 6px; padding: 14px; }
-  .goal-name { font-size: 13px; font-weight: 600; color: var(--primary); margin-bottom: 8px; }
-  .goal-numbers { display: flex; align-items: baseline; gap: 4px; margin-bottom: 6px; }
-  .goal-actual { font-size: 20px; font-weight: 700; color: var(--primary); }
+  .goals-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; padding: 20px; }
+  .goal-item { }
+  .goal-name { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 8px; }
+  .goal-numbers { display: flex; align-items: baseline; gap: 6px; margin-bottom: 6px; }
+  .goal-actual { font-size: 26px; font-weight: 700; color: var(--primary); }
   .goal-target { font-size: 13px; color: var(--text-muted); }
-
-  /* Quick Compose */
-  .compose-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 16px 20px; }
-  .compose-form { display: flex; flex-direction: column; gap: 8px; }
-  .compose-form input, .compose-form select { padding: 8px 12px; border: 1px solid var(--border); border-radius: 4px; font-size: 13px; background: white; }
-  .compose-btn { padding: 9px 18px; background: var(--primary); color: white; border: none; border-radius: 4px; font-weight: 600; font-size: 13px; cursor: pointer; }
-  .compose-output { display: none; white-space: pre-wrap; font-size: 13px; line-height: 1.6; background: #f7fafc; padding: 14px; border-radius: 6px; border: 1px solid var(--border); }
 </style>
-s="nav-tab" onclick="switchTab('bd')">BD Targets</div>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-logo">SCI <span>Recruiting Hub</span></div>
+  <div class="header-subtitle">Seniors Housing Executive Search</div>
+  <div class="last-updated" id="lastUpdated">Loading...</div>
+</div>
+
+<div class="nav">
+  <div class="nav-tab active" onclick="switchTab('searches')">Active Searches</div>
+  <div class="nav-tab" onclick="switchTab('pipeline')">Pipeline</div>
+  <div class="nav-tab" onclick="switchTab('bd')">BD Targets</div>
   <div class="nav-tab" onclick="switchTab('actions')">Action Items</div>
   <div class="nav-tab" onclick="switchTab('resources')">Resource Library</div>
   <div class="nav-tab" onclick="switchTab('goals')">Sales Goals</div>
@@ -235,8 +257,7 @@ s="nav-tab" onclick="switchTab('bd')">BD Targets</div>
               <option value="linkedin">LinkedIn InMail</option>
               <option value="email">Email</option>
               <option value="followup">Follow-Up</option>
-          
-  </select>
+            </select>
           </div>
         </div>
         <button class="compose-btn" onclick="generateMessage()">Generate Message</button>
@@ -316,6 +337,7 @@ function badgeClass(val) {
   if (v.includes('high')) return 'badge badge-high';
   if (v.includes('medium') || v.includes('med')) return 'badge badge-medium';
   if (v.includes('low')) return 'badge badge-low';
+  if (v.includes('tract') || v.includes('open')) return 'badge badge-active';
   if (v.includes('active') || v.includes('open')) return 'badge badge-active';
   if (v.includes('done') || v.includes('complete')) return 'badge badge-done';
   if (v.includes('pending') || v.includes('progress')) return 'badge badge-pending';
@@ -339,8 +361,8 @@ function mkTable(rows, priorityCols, daysCols) {
         cell = `<span class="${daysClass(val)}">${val}</span>`;
       } else if (priorityCols && priorityCols.some(p => hLow.includes(p))) {
         cell = val ? `<span class="${badgeClass(val)}">${val}</span>` : '';
-      } else if (hLow.includes('url') || hLow.includes('ink')) {
-        cell = val ? `<a href="${val}" target="_blank" style="color:var(--accent)">Open â</a>` : '';
+      } else if (hLow.includes('url') || hLow.includes('link')) {
+        cell = val ? `<a href="${val}" target="_blank" style="color:var(--accent)">Open ↗</a>` : '';
       } else {
         cell = val;
       }
@@ -448,7 +470,7 @@ const FALLBACK_RESOURCES = [
 async function loadResources() {
   if (loaded.resources) return;
   loaded.resources = true;
-  // Always use FALLBACK_RESOURCES (the 3 DOCX files) â Sheet entries are ignored
+  // Always use FALLBACK_RESOURCES (the 3 DOCX files) — Sheet entries are ignored
   const resources = FALLBACK_RESOURCES;
 
   document.getElementById('resources-count').textContent = `${resources.length} resources`;
@@ -469,7 +491,7 @@ async function loadResources() {
       html += `<div class="resource-card">
         <div class="resource-title">${r.title}</div>
         <div class="resource-desc" style="margin-bottom:${r.link?'10px':'0'}">${r.description}</div>
-        ${r.link ? `<a class="resource-link" href="${r.link}" target="_blank">Open â</a>` : '<span style="font-size:11px;color:var(--text-muted)">Available locally</span>'}
+        ${r.link ? `<a class="resource-link" href="${r.link}" target="_blank">Open ↗</a>` : '<span style="font-size:11px;color:var(--text-muted)">Available locally</span>'}
       </div>`;
     });
     html += '</div></div>';
@@ -694,7 +716,7 @@ function switchTab(tab) {
   else if (tab === 'actions') loadActions();
   else if (tab === 'resources') loadResources();
   else if (tab === 'templates') loadTemplates();
-  else if (tab === 'goals')loadGoals();
+  else if (tab === 'goals') loadGoals();
 }
 
 // Quick Compose
@@ -710,7 +732,7 @@ function generateMessage() {
   if (type === 'linkedin') {
     msg = `${name},\n\nI hope this message finds you well. I'm Eric Lesnock, Managing Director at Specialty Consultants Inc. -- we've been exclusively focused on seniors housing and healthcare real estate executive search for over 20 years.\n\nI'm currently conducting a confidential search for a ${position} role on behalf of ${client}. Given your background at ${company} as ${title}, I believe your experience aligns closely with what they're looking for.\n\nWould you be open to a brief conversation to explore whether this could be a compelling opportunity?\n\nBest regards,\nEric Lesnock\nManaging Director, SCI\nSeniors Housing & Healthcare Real Estate`;
   } else if (type === 'email') {
-    msg = `Subject: Confidential Search -- ${position} Opportunity\n\nDear ${name},\n\nMy name is Eric Lesnock and I am the Managing Director at Specialty Consultants Inc. (SCI), an executive search firm based in Pittsburgh, PA that has exclusively served the seniors housing and healthcare real estate industry for over 20 years.\n\nI am reaching out in connection with a confidential search I am conducting for a ${position} role on behalf of ${client}. Based on your tenure at ${company} as ${title}, I believe your profile is very well-suited for this opportunity.\n\nIf you would be open to a confidential conversation, I would welcome the chance to share more details. Please feel free to replyto this message or call me directly.\n\nThank you for your time.\n\nBest regards,\nEric Lesnock\nManaging Director\nSpecialty Consultants Inc. (SCI)\neric.lesnock@specon.com`;
+    msg = `Subject: Confidential Search -- ${position} Opportunity\n\nDear ${name},\n\nMy name is Eric Lesnock and I am the Managing Director at Specialty Consultants Inc. (SCI), an executive search firm based in Pittsburgh, PA that has exclusively served the seniors housing and healthcare real estate industry for over 20 years.\n\nI am reaching out in connection with a confidential search I am conducting for a ${position} role on behalf of ${client}. Based on your tenure at ${company} as ${title}, I believe your profile is very well-suited for this opportunity.\n\nIf you would be open to a confidential conversation, I would welcome the chance to share more details. Please feel free to reply to this message or call me directly.\n\nThank you for your time.\n\nBest regards,\nEric Lesnock\nManaging Director\nSpecialty Consultants Inc. (SCI)\neric.lesnock@specon.com`;
   } else {
     msg = `${name},\n\nFollowing up on my previous message regarding the ${position} opportunity. I wanted to make sure this didn't get buried in your inbox.\n\nThis is a confidential search with ${client}, and I think your background in seniors housing/healthcare real estate at ${company} makes you a strong potential fit.\n\nHappy to work around your schedule -- even 15 minutes would be helpful.\n\nThank you,\nEric Lesnock | SCI`;
   }
@@ -721,7 +743,7 @@ function generateMessage() {
 }
 
 // Update timestamp
-document.getElementById('lastUpdated').textContent = 'Live from Google Sheets Â· ' + new Date().toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'});
+document.getElementById('lastUpdated').textContent = 'Live from Google Sheets · ' + new Date().toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'});
 
 // Load first tab
 loadSearches();
